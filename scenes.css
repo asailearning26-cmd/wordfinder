@@ -1,0 +1,221 @@
+/* ------------------------------------------------------------
+   SCENES: animated backgrounds, one per hero (markup in scenes.js)
+   ------------------------------------------------------------ */
+
+.scene-host {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+.scene.in { opacity: 1; }
+.scene > * { position: absolute; }
+.scene .sky { inset: 0; }
+.scene .ground {
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 46vh;
+  min-height: 280px;
+}
+
+/* ---------- Shared pieces ---------- */
+
+.star {
+  border-radius: 50%;
+  background: #fff;
+  animation: twinkle 3s ease-in-out infinite;
+}
+@keyframes twinkle { 0%, 100% { opacity: 0.2; } 50% { opacity: 1; } }
+
+.fly {
+  left: 0;
+  top: var(--top, auto);
+  animation: fly-across var(--dur) linear var(--delay) infinite;
+}
+@keyframes fly-across { from { transform: translateX(-24vw); } to { transform: translateX(112vw); } }
+@keyframes fly-back   { from { transform: translateX(112vw); } to { transform: translateX(-60vw); } }
+
+.cloud {
+  left: 0;
+  top: var(--top);
+  width: var(--w);
+  color: #fff;
+  animation: drift var(--dur) linear var(--delay) infinite;
+}
+.cloud svg { display: block; width: 100%; }
+@keyframes drift { from { transform: translateX(-30vw); } to { transform: translateX(112vw); } }
+
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes pulse { 0%, 100% { opacity: 0.75; } 50% { opacity: 1; } }
+
+.flag {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: wave 1.6s ease-in-out infinite alternate;
+}
+@keyframes wave { from { transform: skewY(-7deg) scaleX(1); } to { transform: skewY(7deg) scaleX(0.9); } }
+
+/* ---------- Ghost: dark and spooky ---------- */
+
+.scene-ghost .sky { background: linear-gradient(180deg, #05040f 0%, #120c2b 40%, #2a1a4a 75%, #3c2556 100%); }
+.scene-ghost .moon {
+  top: 7%;
+  right: 12%;
+  width: clamp(90px, 13vw, 190px);
+  filter: drop-shadow(0 0 28px rgba(246, 241, 211, 0.6)) drop-shadow(0 0 90px rgba(246, 241, 211, 0.35));
+  animation: pulse 7s ease-in-out infinite;
+}
+.bat { display: block; width: calc(96px * var(--scale)); animation: bob 1.8s ease-in-out infinite; }
+.bat .wing-l { transform-origin: 26px 16px; animation: flap 0.32s ease-in-out infinite alternate; }
+.bat .wing-r { transform-origin: 34px 16px; animation: flap-r 0.32s ease-in-out infinite alternate; }
+@keyframes flap   { from { transform: rotate(-22deg); } to { transform: rotate(16deg); } }
+@keyframes flap-r { from { transform: rotate(22deg); }  to { transform: rotate(-16deg); } }
+
+.wisp {
+  bottom: 18vh;
+  opacity: 0;
+  animation: wisp-float var(--dur) ease-in-out var(--delay) infinite;
+}
+@keyframes wisp-float {
+  0%   { transform: translate(0, 0); opacity: 0; }
+  15%  { opacity: 0.42; }
+  50%  { transform: translate(30px, -26vh); opacity: 0.38; }
+  85%  { opacity: 0.3; }
+  100% { transform: translate(-20px, -52vh); opacity: 0; }
+}
+.scene-ghost .windows { animation: window-flicker 5s steps(1) infinite; }
+@keyframes window-flicker { 0%, 100% { opacity: 1; } 44% { opacity: 0.55; } 46% { opacity: 1; } 78% { opacity: 0.7; } 80% { opacity: 1; } }
+
+.fog {
+  left: 0;
+  width: 200%;
+  height: 30vh;
+  background:
+    radial-gradient(ellipse 12% 48% at 8% 55%, rgba(190, 180, 230, 0.22), transparent),
+    radial-gradient(ellipse 16% 52% at 30% 50%, rgba(190, 180, 230, 0.18), transparent),
+    radial-gradient(ellipse 12% 46% at 56% 58%, rgba(190, 180, 230, 0.22), transparent),
+    radial-gradient(ellipse 16% 52% at 80% 52%, rgba(190, 180, 230, 0.18), transparent);
+}
+.fog-a { bottom: 4vh; animation: fog-drift 70s linear infinite; }
+.fog-b { bottom: 14vh; opacity: 0.7; animation: fog-drift 110s linear -40s infinite reverse; }
+@keyframes fog-drift { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* ---------- Cowboy: sunny prairie ---------- */
+
+.scene-cowboy .sky { background: linear-gradient(180deg, #2f6fb5 0%, #6fa8dc 36%, #f6c98a 74%, #f9a870 100%); }
+.scene-cowboy .sun {
+  top: 30%;
+  left: 12%;
+  width: clamp(70px, 10vw, 140px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fffbe0, #ffe08a 60%, #ffc857);
+  box-shadow: 0 0 80px 40px rgba(255, 214, 120, 0.55);
+}
+.blades { animation: spin 10s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.tumbleweed {
+  left: 0;
+  bottom: 5vh;
+  width: clamp(36px, 4vw, 60px);
+  animation: roll 17s linear infinite;
+}
+@keyframes roll { from { transform: translateX(-10vw) rotate(0deg); } to { transform: translateX(112vw) rotate(1260deg); } }
+
+/* ---------- Knight: castles and horses ---------- */
+
+.scene-knight .sky { background: linear-gradient(180deg, #27407a 0%, #5b86c9 40%, #b9d3ee 72%, #f4e6c4 100%); }
+.horse-fly {
+  top: auto;
+  bottom: 9vh;
+  width: clamp(110px, 15vw, 220px);
+}
+.horse-fly .horse-svg { display: block; width: 100%; animation: gallop 0.5s ease-in-out infinite alternate; }
+@keyframes gallop { from { transform: translateY(0) rotate(-1.5deg); } to { transform: translateY(-7px) rotate(1.5deg); } }
+
+/* ---------- Dragon: red sky, fire-breathing dragons ---------- */
+
+.scene-dragon .sky { background: linear-gradient(180deg, #2a0305 0%, #7a0b0b 28%, #c4180d 58%, #ff6a1a 90%, #ffb347 100%); }
+.heat {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 60vh;
+  background: radial-gradient(ellipse 80% 70% at 50% 100%, rgba(255, 150, 40, 0.55), transparent 70%);
+  animation: pulse 3s ease-in-out infinite;
+}
+.ember {
+  bottom: -10px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffe27a, #ff7a18 60%, transparent 72%);
+  opacity: 0;
+  animation: rise 10s linear infinite;
+}
+@keyframes rise {
+  0%   { transform: translate(0, 0); opacity: 0; }
+  10%  { opacity: 1; }
+  100% { transform: translate(var(--sway), -100vh); opacity: 0; }
+}
+.dragon-fly { width: var(--w); }
+.dragon-a { top: var(--top); }
+.dragon-b { top: var(--top); animation-name: fly-back; }
+.dragon { display: block; width: 100%; overflow: visible; animation: bob 3.2s ease-in-out infinite; }
+.dragon-b .dragon { transform: scaleX(-1); }
+.dragon .dwing { transform-origin: 214px 100px; animation: dflap 1.1s ease-in-out infinite alternate; }
+@keyframes dflap { from { transform: rotate(-12deg); } to { transform: rotate(16deg); } }
+.dragon .fire { transform-origin: 368px 112px; animation: flicker 0.45s ease-in-out infinite alternate; }
+@keyframes flicker { from { transform: scale(0.86, 0.92); opacity: 0.92; } to { transform: scale(1.08, 1.1); opacity: 1; } }
+.lava { animation: lava-glow 2.6s ease-in-out infinite alternate; }
+@keyframes lava-glow { from { opacity: 0.65; } to { opacity: 1; } }
+
+@media (max-width: 600px) {
+  .dragon-fly { width: calc(var(--w) * 1.9); }
+}
+
+/* ---------- Astronaut: outer space ---------- */
+
+.scene-space .sky { background: linear-gradient(180deg, #050818 0%, #0d1236 55%, #1b1650 100%); }
+.nebula { inset: 0; }
+.nebula-a { background: radial-gradient(ellipse 48% 42% at 24% 30%, rgba(123, 63, 191, 0.5), transparent 70%); }
+.nebula-b { background: radial-gradient(ellipse 44% 38% at 78% 52%, rgba(29, 143, 168, 0.4), transparent 70%); animation: pulse 9s ease-in-out infinite; }
+.planet { animation: float-y 9s ease-in-out infinite alternate; }
+.planet.ringed { top: 12%; left: 7%; width: clamp(150px, 20vw, 300px); transform: rotate(-14deg); }
+.planet.blue { top: 44%; right: 9%; width: clamp(60px, 7vw, 110px); animation-duration: 12s; }
+@keyframes float-y { from { translate: 0 0; } to { translate: 0 -14px; } }
+.shooting-star {
+  top: var(--top);
+  left: 64%;
+  width: 150px;
+  height: 2px;
+  background: linear-gradient(90deg, #fff, transparent);
+  opacity: 0;
+  transform: rotate(-20deg);
+  animation: shoot 11s linear var(--delay) infinite;
+}
+@keyframes shoot {
+  0%   { opacity: 0; transform: translate(0, 0) rotate(-20deg); }
+  2%   { opacity: 1; }
+  9%   { opacity: 0; transform: translate(-48vw, 18vh) rotate(-20deg); }
+  100% { opacity: 0; }
+}
+.rocket-fly { top: var(--top); }
+.rocket-fly .rocket { display: block; width: clamp(70px, 8vw, 120px); transform: rotate(-6deg); }
+.rocket-flame { transform-origin: 10px 20px; animation: flicker 0.25s ease-in-out infinite alternate; }
+
+/* ---------- Respect "reduce motion" ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .scene *, .scene { animation: none !important; transition: none !important; }
+  .scene .fly, .scene .ember, .scene .wisp, .scene .shooting-star, .scene .tumbleweed { display: none; }
+  .scene .cloud { left: 15%; transform: none; }
+}
