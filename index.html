@@ -3,156 +3,55 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Play Wordfinder</title>
-<link rel="stylesheet" href="../website/style.css">
-<link rel="stylesheet" href="boggle.css">
-<link rel="stylesheet" href="scenes.css">
-<link rel="stylesheet" href="hero.css">
+<title>Wordfinder — Play Free in Your Browser</title>
+<link rel="stylesheet" href="style.css">
 </head>
-<body class="splash-open">
-
-<div id="scene" class="scene-host" aria-hidden="true"></div>
+<body>
 
 <nav class="nav">
   <div class="logo">Wordfinder</div>
-  <a id="homeBtn" class="btn" href="index.html">← Home</a>
+  <a class="btn" href="../game/index.html">Play Now</a>
 </nav>
 
-<section id="splash" class="splash" role="dialog" aria-modal="true" aria-labelledby="splashTitle">
-  <div class="splash-card">
-    <h1 id="splashTitle">Choose your hero</h1>
-    <p class="splash-sub">Your hero cheers you on and sets the scene for the game.</p>
-    <div id="avatarPicker" class="avatar-picker" role="radiogroup" aria-label="Hero"></div>
-    <label class="name-field">
-      <span class="label">Name your hero</span>
-      <span class="name-input-wrap">
-        <input id="nameInput" type="text" maxlength="10" autocomplete="off" spellcheck="false" placeholder="Name your hero" aria-describedby="splashHint">
-        <span id="nameCount" class="name-count" aria-hidden="true">0/10</span>
-      </span>
-    </label>
-    <p id="splashHint" class="splash-hint" aria-live="polite"></p>
-    <button id="splashBtn" class="btn-primary" type="button" disabled>Let's go!</button>
-    <button id="splashCancel" class="link-btn" type="button" hidden>Keep my current hero</button>
+<section class="hero">
+  <div class="hero-stage">
+    <div class="toss-tile" style="top: 6%; left: 8%; transform: rotate(-18deg);">B</div>
+    <div class="toss-tile" style="top: 62%; left: 4%; transform: rotate(12deg);">G</div>
+    <div class="toss-tile" style="top: 2%; right: 10%; transform: rotate(15deg);">L</div>
+    <div class="toss-tile" style="top: 60%; right: 6%; transform: rotate(-10deg);">E</div>
+    <div class="toss-tile" style="bottom: -8%; left: 42%; transform: rotate(6deg);">Qu</div>
+    <h1 class="hero-wordmark">Wordfinder</h1>
+  </div>
+  <p class="tagline">Shake the tray, find every word you can before the timer runs out.</p>
+  <div class="cta-row">
+    <a class="btn-primary" href="../game/index.html">Play Now</a>
+    <a class="btn-secondary" href="#how-to-play">How to Play</a>
   </div>
 </section>
 
-<div id="companion" class="companion" aria-hidden="true">
-  <div id="companionText" class="companion-bubble"></div>
-  <div id="companionArt"></div>
-</div>
-<div id="companionLive" class="sr-only" aria-live="polite"></div>
-
-<div class="boggle-wrap">
-
-  <div class="hud">
-    <div class="player-badge">
-      <div id="badgeAvatar" class="badge-avatar" aria-hidden="true"></div>
-      <div class="badge-text">
-        <span class="hud-label">Player</span>
-        <span id="badgeName" class="hud-value badge-name"></span>
-      </div>
+<section class="scorecard-strip" id="how-to-play">
+  <div class="strip-inner">
+    <div class="strip-item">
+      <span class="step-letter">1</span>
+      <h3>Drag across letters</h3>
+      <p>Connect adjacent tiles — including diagonals — to spell a word.</p>
     </div>
-    <div class="hud-stat">
-      <span class="hud-label">Time</span>
-      <span id="timer" class="hud-value">2:00</span>
+    <div class="strip-item">
+      <span class="step-letter">2</span>
+      <h3>Let go to submit</h3>
+      <p>Release on the last letter. Real words score points; each cube is used once per word.</p>
     </div>
-    <div class="hud-stat">
-      <span class="hud-label">Score</span>
-      <span id="score" class="hud-value">0</span>
-    </div>
-    <div class="hud-stat">
-      <span class="hud-label">Words found</span>
-      <span id="wordCount" class="hud-value">0</span>
-    </div>
-    <div class="hud-stat">
-      <span class="hud-label">Mode</span>
-      <span id="modeLabel" class="hud-value">Easy</span>
-    </div>
-    <button id="soundBtn" class="sound-btn" type="button">Sound on</button>
-    <button id="newGameBtn" class="btn-primary small">New Board</button>
-  </div>
-
-  <div class="board-area">
-    <div id="board" class="board"></div>
-
-    <div class="side-panel">
-      <div class="current-word-box">
-        <span id="currentWord">&nbsp;</span>
-      </div>
-      <div id="message" class="message"></div>
-      <div class="found-words">
-        <h3>Found Words (<span id="foundHeaderCount">0</span>)</h3>
-        <ul id="wordList"></ul>
-      </div>
+    <div class="strip-item">
+      <span class="step-letter">3</span>
+      <h3>Beat the clock</h3>
+      <p>Two minutes, Easy or Hard board. A word scores its length minus 2, and the longest word on the board earns a bonus point.</p>
     </div>
   </div>
+</section>
 
-  <section id="results" class="results hidden" aria-live="polite">
-    <div class="results-head">
-      <h2>Time's up</h2>
-      <p id="resultsSummary" class="results-summary"></p>
-    </div>
+<footer>
+  &copy; 2026 Wordfinder. A word game for one, played against the clock.
+</footer>
 
-    <div id="longestCallout" class="longest-callout"></div>
-
-    <div class="results-actions">
-      <div class="mode-picker" role="radiogroup" aria-label="Difficulty for the next round">
-        <button type="button" class="mode-option" role="radio" data-mode="easy">
-          <strong>Easy</strong>
-          <span>Lots of words, long ones too</span>
-        </button>
-        <button type="button" class="mode-option" role="radio" data-mode="hard">
-          <strong>Hard</strong>
-          <span>Fewer words, shorter longest word</span>
-        </button>
-      </div>
-      <button id="playAgainBtn" class="btn-primary">Play again</button>
-    </div>
-
-    <h3 class="all-words-title">Every word on this board</h3>
-    <p class="results-help">Select a word to see its path. Numbers show the order of the tiles.</p>
-    <ul class="legend">
-      <li><span class="word-chip found">Found</span> words you found</li>
-      <li><span class="word-chip missed">Missed</span> words you didn't</li>
-      <li><span class="word-chip longest">Longest</span> the longest word on the board</li>
-    </ul>
-    <div class="results-body">
-      <aside class="path-viewer" aria-label="Word path preview">
-        <div id="pathWord" class="path-word">Pick a word</div>
-        <div id="pathGrid" class="path-grid" aria-hidden="true"></div>
-        <p id="pathHint" class="path-hint">Select any word to see where it sits on the board.</p>
-      </aside>
-      <div id="resultsGroups"></div>
-    </div>
-  </section>
-
-  <div id="startOverlay" class="overlay">
-    <div class="overlay-box">
-      <h2 id="startTitle">Wordfinder</h2>
-      <p>Drag across adjacent letters to spell words of 3 letters or more. A word scores its length minus 2, and finding the longest word on the board earns a bonus point.</p>
-      <div class="mode-picker" role="radiogroup" aria-label="Difficulty">
-        <button type="button" class="mode-option" role="radio" data-mode="easy">
-          <strong>Easy</strong>
-          <span>Lots of words, long ones too</span>
-        </button>
-        <button type="button" class="mode-option" role="radio" data-mode="hard">
-          <strong>Hard</strong>
-          <span>Fewer words, shorter longest word</span>
-        </button>
-      </div>
-      <button id="startBtn" class="btn-primary">Start game</button>
-      <button id="changeHeroBtn" class="link-btn" type="button">Change hero</button>
-    </div>
-  </div>
-
-</div>
-
-<script src="wordlist.js"></script>
-<script src="solver.js"></script>
-<script src="audio.js"></script>
-<script src="avatars.js"></script>
-<script src="scenes.js"></script>
-<script src="hero.js"></script>
-<script src="game.js"></script>
 </body>
 </html>
