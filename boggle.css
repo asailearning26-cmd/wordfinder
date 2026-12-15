@@ -1,3 +1,220 @@
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Karla:wght@400;500;600;700&display=swap');
+
+:root {
+  --felt: #2F4A3C;
+  --felt-dark: #203327;
+  --felt-line: #3C5B4B;
+  --tile: #F4ECDA;
+  --tile-shadow: #C9BB98;
+  --ink: #2B2620;
+  --ink-soft: #5C5548;
+  --red: #C0392B;
+  --red-dark: #942C21;
+  --gold: #D9A441;
+  --paper: #FBF7EE;
+  --paper-line: #E4DCC8;
+  --radius: 12px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+  font-family: 'Karla', sans-serif;
+  background: var(--felt);
+  background-image:
+    radial-gradient(ellipse at top, var(--felt-line) 0%, transparent 60%),
+    radial-gradient(ellipse at bottom, var(--felt-dark) 0%, transparent 55%);
+  color: var(--paper);
+  line-height: 1.55;
+}
+
+a { color: var(--gold); }
+
+h1, h2, h3, .display {
+  font-family: 'Baloo 2', sans-serif;
+  font-weight: 700;
+  color: var(--paper);
+  margin: 0;
+}
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.4rem 2rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.nav .logo {
+  font-family: 'Baloo 2', sans-serif;
+  font-weight: 800;
+  font-size: 1.5rem;
+  color: var(--paper);
+  letter-spacing: 0.5px;
+}
+
+.nav a.btn {
+  text-decoration: none;
+  background: var(--red);
+  color: var(--paper);
+  padding: 0.55rem 1.3rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-family: 'Baloo 2', sans-serif;
+  border-bottom: 3px solid var(--red-dark);
+}
+
+/* ---------- Hero ---------- */
+
+.hero {
+  max-width: 720px;
+  margin: 3rem auto 2rem;
+  text-align: center;
+  padding: 0 1.5rem;
+  position: relative;
+}
+
+.hero-stage {
+  position: relative;
+  min-height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-wordmark {
+  font-family: 'Baloo 2', sans-serif;
+  font-weight: 800;
+  font-size: clamp(3.2rem, 12vw, 5.5rem);
+  color: var(--tile);
+  text-shadow: 6px 6px 0 var(--red);
+  letter-spacing: 1px;
+  position: relative;
+  z-index: 2;
+}
+
+.toss-tile {
+  position: absolute;
+  width: 52px;
+  height: 52px;
+  background: var(--tile);
+  border-radius: 8px;
+  box-shadow: 0 5px 0 var(--tile-shadow), 0 8px 14px rgba(0,0,0,0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Baloo 2', sans-serif;
+  font-weight: 700;
+  font-size: 1.6rem;
+  color: var(--ink);
+  z-index: 1;
+}
+
+.hero p.tagline {
+  color: var(--paper);
+  opacity: 0.85;
+  font-size: 1.15rem;
+  margin: 1.5rem 0 2rem;
+}
+
+.cta-row { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+.btn-primary, .btn-secondary {
+  display: inline-block;
+  padding: 0.85rem 1.9rem;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 700;
+  font-family: 'Baloo 2', sans-serif;
+  transition: transform 0.12s ease;
+}
+
+.btn-primary {
+  background: var(--red);
+  color: var(--paper);
+  border-bottom: 4px solid var(--red-dark);
+}
+.btn-secondary {
+  background: transparent;
+  border: 2px solid var(--paper);
+  color: var(--paper);
+}
+.btn-primary:active, .btn-secondary:active { transform: translateY(2px); }
+.btn-primary:hover, .btn-secondary:hover { transform: translateY(-1px); }
+.btn-primary:active { border-bottom-width: 2px; }
+
+/* ---------- Scorecard / how-to-play strip ---------- */
+
+.scorecard-strip {
+  max-width: 900px;
+  margin: 3rem auto;
+  padding: 0 1.5rem;
+}
+
+.scorecard-strip .strip-inner {
+  background: var(--paper);
+  border-radius: var(--radius);
+  color: var(--ink);
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.strip-item {
+  flex: 1 1 220px;
+  padding: 1.6rem 1.8rem;
+  border-right: 2px dashed var(--paper-line);
+}
+.strip-item:last-child { border-right: none; }
+
+.strip-item .step-letter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  background: var(--felt);
+  color: var(--paper);
+  font-family: 'Baloo 2', sans-serif;
+  font-weight: 700;
+  border-radius: 8px;
+  margin-bottom: 0.7rem;
+}
+
+.strip-item h3 {
+  color: var(--ink);
+  font-size: 1.1rem;
+  margin-bottom: 0.4rem;
+}
+
+.strip-item p { color: var(--ink-soft); font-size: 0.95rem; margin: 0; }
+
+footer {
+  text-align: center;
+  color: var(--paper);
+  opacity: 0.6;
+  padding: 3rem 1rem 2rem;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 520px) {
+  .toss-tile[style*="left: 8%"],
+  .toss-tile[style*="right: 10%"],
+  .toss-tile[style*="left: 4%"],
+  .toss-tile[style*="right: 6%"] { display: none; }
+  .hero-stage { min-height: 140px; }
+}
+
+/* ---------- Game page shared bits ---------- */
+
+.game-wrap {
+  max-width: 900px;
+  margin: 2rem auto;
+  padding: 0 1.5rem;
+  text-align: center;
+}
 .boggle-wrap {
   max-width: 900px;
   margin: 1.5rem auto 3rem;

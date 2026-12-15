@@ -247,3 +247,12 @@ body.splash-open { overflow: hidden; }
   .companion.show { transform: none; opacity: 1; }
   .companion-bubble { transform: none; transition: opacity 0.2s ease; }
 }
+
+/* Keep the Home button readable over every scene */
+.nav .btn {
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
