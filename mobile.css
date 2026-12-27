@@ -1,0 +1,226 @@
+/* ------------------------------------------------------------
+   MOBILE: layouts for phones (portrait and landscape), bigger
+   tap targets, and the last-10-seconds warning.
+   Loaded last so it can refine the base styles.
+   ------------------------------------------------------------ */
+
+/* ---------- Desktop defaults for the new wrappers ---------- */
+
+.hud-main, .hud-tools { display: flex; align-items: center; gap: 1.6rem; flex-wrap: wrap; }
+.hud-tools { margin-left: auto; gap: 1rem; }
+.hud-tools .sound-btn,
+.hud-tools .btn-primary.small { margin-left: 0; }
+.word-strip { display: none; }
+
+/* ---------- Tap targets (all sizes) ---------- */
+
+.hud .sound-btn,
+.hud .btn-primary.small { min-height: 44px; }
+.link-btn { min-height: 44px; padding: 0.6rem 0.9rem; }
+button.word-chip { min-height: 36px; display: inline-flex; align-items: center; }
+
+/* ---------- Last 10 seconds: a warning you can see ---------- */
+
+body.time-urgent #timer {
+  color: var(--red);
+  animation: timer-pulse 1s ease-in-out infinite;
+}
+body.time-urgent .board {
+  box-shadow: 0 10px 0 var(--red-dark), 0 16px 30px rgba(0,0,0,0.35), 0 0 0 5px var(--gold);
+  animation: board-urgent 1s ease-in-out infinite;
+}
+@keyframes timer-pulse { 50% { transform: scale(1.18); } }
+@keyframes board-urgent {
+  50% { box-shadow: 0 10px 0 var(--red-dark), 0 16px 30px rgba(0,0,0,0.35), 0 0 0 9px var(--gold); }
+}
+.hud-value { display: inline-block; transform-origin: left center; }
+
+/* ================= PHONES, PORTRAIT ================= */
+
+@media (max-width: 600px) and (orientation: portrait) {
+  .nav { padding: 0.6rem 1rem; }
+  .nav .logo { font-size: 1.3rem; }
+
+  .boggle-wrap { margin: 0.4rem auto 0; padding: 0 0.6rem calc(86px + env(safe-area-inset-bottom)); }
+
+  /* Compact scoreboard that stays on screen while you play */
+  .hud {
+    position: sticky;
+    top: 6px;
+    z-index: 40;
+    padding: 0.45rem 0.7rem;
+    margin-bottom: 0.5rem;
+    gap: 0;
+    flex-wrap: nowrap;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3);
+  }
+  .hud-main { flex: 1; flex-wrap: nowrap; gap: 0.5rem; justify-content: space-between; min-width: 0; }
+  .hud-stat { min-width: 0; }
+  .hud-label { font-size: 0.72rem; white-space: nowrap; }
+  .hud-main .hud-stat { flex: none; }
+  .hud-value { font-size: 1.3rem; line-height: 1.15; }
+  .player-badge { padding: 0; border: none; gap: 0.35rem; min-width: 0; }
+  .badge-avatar { width: 34px; }
+  .badge-text .hud-label { display: none; }
+  .player-badge { flex: 1 1 auto; }
+  .badge-text { min-width: 0; }
+  .badge-name { font-size: 0.95rem; max-width: 100%; overflow: hidden; text-overflow: ellipsis; display: block; }
+
+  /* Sound / New Board live in a bar at the bottom, in thumb reach */
+  .hud-tools {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    z-index: 45;
+    margin: 0;
+    padding: 0.5rem 0.75rem calc(0.5rem + env(safe-area-inset-bottom));
+    gap: 0.6rem;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    background: var(--paper);
+    box-shadow: 0 -6px 14px rgba(0, 0, 0, 0.25);
+  }
+  .hud-mode { flex-direction: row; align-items: baseline; gap: 0.4rem; margin-right: auto; }
+  .hud-mode .hud-value { font-size: 1.1rem; }
+  body:has(#results:not(.hidden)) .hud-tools { display: none; }
+  body:has(#results:not(.hidden)) .boggle-wrap { padding-bottom: 1.5rem; }
+
+  /* Word strip above the board */
+  .word-strip {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    min-height: 46px;
+    margin-bottom: 0.6rem;
+    padding: 0 0.8rem;
+    background: var(--paper);
+    color: var(--ink);
+    border-radius: var(--radius);
+    font-family: 'Baloo 2', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+  }
+  .strip-msg {
+    position: absolute;
+    right: 0.7rem;
+    font-family: 'Karla', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0;
+    color: #2d7a46;
+    max-width: 38%;
+    text-align: right;
+    line-height: 1.15;
+  }
+  .strip-msg.error { color: var(--red-dark); }
+  .side-panel .current-word-box,
+  .side-panel .message { display: none; }
+
+  /* Board fits the screen both ways */
+  .board {
+    width: min(420px, calc(100vw - 1.2rem), calc(100dvh - 290px));
+    height: min(420px, calc(100vw - 1.2rem), calc(100dvh - 290px));
+    padding: 12px;
+    gap: 8px;
+    margin: 0 auto;
+  }
+  .board-area { gap: 1rem; }
+  .side-panel { width: 100%; }
+  .found-words { max-height: 220px; }
+
+  /* The hero sits above the bottom bar and beside its speech bubble, clear of the letters */
+  .companion {
+    left: 8px;
+    bottom: calc(66px + env(safe-area-inset-bottom));
+    width: 56px;
+  }
+  .companion-bubble {
+    left: calc(100% + 6px);
+    bottom: 30%;
+    max-width: calc(100vw - 96px);
+    font-size: 0.92rem;
+    border-radius: 16px 16px 16px 4px;
+    transform-origin: left center;
+  }
+}
+
+@media (max-width: 600px) and (orientation: portrait) and (min-height: 760px) {
+  .companion { width: 68px; }
+}
+@media (max-width: 600px) and (orientation: portrait) and (max-height: 700px) {
+  .board { width: min(420px, calc(100vw - 1.2rem), calc(100dvh - 335px)); height: min(420px, calc(100vw - 1.2rem), calc(100dvh - 335px)); }
+  .companion { width: 44px; bottom: calc(62px + env(safe-area-inset-bottom)); }
+}
+
+/* ================= PHONES, LANDSCAPE ================= */
+
+@media (orientation: landscape) and (max-height: 520px) {
+  .nav { padding: 0.25rem 1rem; }
+  .nav .logo { font-size: 1.1rem; }
+  .nav a.btn { padding: 0.2rem 0.9rem; min-height: 40px; display: inline-flex; align-items: center; }
+
+  .boggle-wrap {
+    max-width: none;
+    margin: 0.25rem auto 0.5rem;
+    padding: 0 calc(0.75rem + env(safe-area-inset-right)) 0 calc(0.75rem + env(safe-area-inset-left));
+    display: grid;
+    grid-template-columns: 200px auto minmax(0, 1fr);
+    grid-template-areas: "hud board side";
+    gap: 0.75rem;
+    align-items: start;
+  }
+  #results { grid-column: 1 / -1; }
+
+  /* Scoreboard becomes a column on the left */
+  .hud { grid-area: hud; flex-direction: column; align-items: stretch; gap: 0.5rem; padding: 0.6rem 0.8rem; margin: 0; }
+  .hud-main { gap: 0.4rem 0.8rem; justify-content: space-between; }
+  .hud-tools { margin: 0; gap: 0.5rem; justify-content: space-between; }
+  .player-badge { flex: 1 1 100%; border: none; padding: 0; }
+  .badge-avatar { width: 36px; }
+  .hud-value { font-size: 1.25rem; line-height: 1.15; }
+  .hud-mode { flex-direction: row; align-items: baseline; gap: 0.4rem; flex: 1 1 100%; }
+  .hud-tools .sound-btn, .hud-tools .btn-primary.small { flex: 1; padding-left: 0.4rem; padding-right: 0.4rem; font-size: 0.85rem; white-space: nowrap; }
+
+  /* Board is sized by the screen height so all four rows are visible */
+  .board-area { display: contents; }
+  .board {
+    grid-area: board;
+    width: min(420px, calc(100dvh - 64px));
+    height: min(420px, calc(100dvh - 64px));
+    padding: 10px;
+    gap: 7px;
+    margin: 0;
+    box-shadow: 0 6px 0 var(--red-dark), 0 10px 20px rgba(0,0,0,0.35);
+  }
+  .side-panel { grid-area: side; width: auto; gap: 0.5rem; max-height: calc(100dvh - 64px); }
+  .current-word-box { padding: 0.5rem; font-size: 1.3rem; min-height: 1.8rem; }
+  .found-words { max-height: none; flex: 1; min-height: 0; }
+  .side-panel { display: flex; }
+
+  /* Hero moves to the right so it never covers the board */
+  .companion { left: auto; right: 10px; width: 64px; }
+  .companion-bubble { left: auto; right: 0; bottom: 100%; margin-bottom: 4px; max-width: 190px; font-size: 0.9rem; transform-origin: bottom right; border-radius: 16px 16px 4px 16px; }
+
+  /* Splash fits without scrolling */
+  .splash-card { padding: 0.8rem 1rem; }
+  .splash-card h1 { font-size: 1.4rem; }
+  .splash-sub { display: none; }
+  .avatar-picker { flex-wrap: nowrap; gap: 0.4rem; margin-bottom: 0.7rem; }
+  .avatar-option { flex: 1 1 0; min-width: 0; padding: 0.3rem 0.2rem; font-size: 0.9rem; }
+  .avatar-option .av { max-height: 62px; }
+  .splash-hint { margin: 0.3rem 0; min-height: 1.1rem; }
+  .splash-card .btn-primary { padding: 0.4rem 2rem; }
+  .overlay-box { padding: 1rem 1.2rem; }
+  .overlay-box { max-width: 560px; }
+  .overlay-box h2 { margin-bottom: 0.4rem; font-size: 1.4rem; }
+  .overlay-box p { display: none; }
+  .overlay-box .mode-picker { flex-direction: row; gap: 0.5rem; margin-bottom: 0.6rem; }
+  .overlay-box .mode-option { flex: 1; padding: 0.4rem 0.6rem; }
+  .overlay-box .btn-primary { padding: 0.4rem 1.6rem; }
+  .overlay-box .link-btn { min-height: 36px; padding: 0.2rem 0.6rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.time-urgent #timer, body.time-urgent .board { animation: none; }
+}

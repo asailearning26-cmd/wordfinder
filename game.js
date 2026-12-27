@@ -82,6 +82,8 @@ const soundBtn = document.getElementById('soundBtn');
 // is missing, a stub keeps everything else working.
 const hero = window.Hero || { init(cb) { cb && cb(); }, open() {}, say() {}, beginRound() {}, endRound() {}, stopRound() {}, get: () => null };
 const startTitleEl = document.getElementById('startTitle');
+const stripWordEl = document.getElementById('stripWord');
+const stripMsgEl = document.getElementById('stripMsg');
 
 // ---------- State ----------
 
@@ -197,6 +199,7 @@ function currentWordString() {
 
 function updateCurrentWordDisplay() {
   currentWordEl.textContent = selection.length ? currentWordString() : ' ';
+  stripWordEl.textContent = selection.length ? currentWordString() : '\u00a0';
 }
 
 function clearSelection() {
@@ -208,8 +211,10 @@ function clearSelection() {
 function showMessage(text, isError) {
   messageEl.textContent = text;
   messageEl.className = 'message' + (isError ? ' error' : '');
+  stripMsgEl.textContent = text;
+  stripMsgEl.className = 'strip-msg' + (isError ? ' error' : '');
   clearTimeout(showMessage._t);
-  showMessage._t = setTimeout(() => { messageEl.textContent = ''; }, 1800);
+  showMessage._t = setTimeout(() => { messageEl.textContent = ''; stripMsgEl.textContent = ''; }, 1800);
 }
 
 // ---------- Scoring ----------
@@ -515,6 +520,7 @@ function formatTime(sec) {
 }
 
 function startGame() {
+  document.body.classList.remove('time-urgent');
   setupBoard();
   clearBoardPath();
   boardEl.classList.remove('locked');
@@ -540,6 +546,8 @@ function startGame() {
     timeLeft--;
     timerEl.textContent = formatTime(timeLeft);
     if (timeLeft <= 20) timerEl.classList.add('low');
+    // Last 10 seconds: a visual warning for anyone playing with the sound off
+    if (timeLeft <= TICK_SECONDS && timeLeft > 0) document.body.classList.add('time-urgent');
     if (timeLeft === 20) hero.say('hurry', { force: true });
     if (timeLeft === TICK_SECONDS) sound.duck(true);          // quieten the music so the ticks stand out
     if (timeLeft <= TICK_SECONDS && timeLeft > 0) sound.tick();
@@ -548,6 +556,7 @@ function startGame() {
 }
 
 function endGame() {
+  document.body.classList.remove('time-urgent');
   gameActive = false;
   dragging = false;
   clearInterval(timerInterval);
@@ -596,6 +605,7 @@ document.getElementById('changeHeroBtn').addEventListener('click', () => hero.op
 // Home returns to the splash screen. Any round in progress is abandoned quietly.
 document.getElementById('homeBtn').addEventListener('click', (e) => {
   e.preventDefault();
+  document.body.classList.remove('time-urgent');
   gameActive = false;
   dragging = false;
   clearInterval(timerInterval);

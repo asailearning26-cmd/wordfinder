@@ -2,11 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Play Wordfinder</title>
 <link rel="stylesheet" href="boggle.css">
 <link rel="stylesheet" href="scenes.css">
 <link rel="stylesheet" href="hero.css">
+<link rel="stylesheet" href="mobile.css">
 </head>
 <body class="splash-open">
 
@@ -44,31 +45,41 @@
 <div class="boggle-wrap">
 
   <div class="hud">
-    <div class="player-badge">
-      <div id="badgeAvatar" class="badge-avatar" aria-hidden="true"></div>
-      <div class="badge-text">
-        <span class="hud-label">Player</span>
-        <span id="badgeName" class="hud-value badge-name"></span>
+    <div class="hud-main">
+      <div class="player-badge">
+        <div id="badgeAvatar" class="badge-avatar" aria-hidden="true"></div>
+        <div class="badge-text">
+          <span class="hud-label">Player</span>
+          <span id="badgeName" class="hud-value badge-name"></span>
+        </div>
+      </div>
+      <div class="hud-stat">
+        <span class="hud-label">Time</span>
+        <span id="timer" class="hud-value">2:00</span>
+      </div>
+      <div class="hud-stat">
+        <span class="hud-label">Score</span>
+        <span id="score" class="hud-value">0</span>
+      </div>
+      <div class="hud-stat">
+        <span class="hud-label">Words</span>
+        <span id="wordCount" class="hud-value">0</span>
       </div>
     </div>
-    <div class="hud-stat">
-      <span class="hud-label">Time</span>
-      <span id="timer" class="hud-value">2:00</span>
+    <div class="hud-tools">
+      <div class="hud-stat hud-mode">
+        <span class="hud-label">Mode</span>
+        <span id="modeLabel" class="hud-value">Easy</span>
+      </div>
+      <button id="soundBtn" class="sound-btn" type="button">Sound on</button>
+      <button id="newGameBtn" class="btn-primary small">New Board</button>
     </div>
-    <div class="hud-stat">
-      <span class="hud-label">Score</span>
-      <span id="score" class="hud-value">0</span>
-    </div>
-    <div class="hud-stat">
-      <span class="hud-label">Words found</span>
-      <span id="wordCount" class="hud-value">0</span>
-    </div>
-    <div class="hud-stat">
-      <span class="hud-label">Mode</span>
-      <span id="modeLabel" class="hud-value">Easy</span>
-    </div>
-    <button id="soundBtn" class="sound-btn" type="button">Sound on</button>
-    <button id="newGameBtn" class="btn-primary small">New Board</button>
+  </div>
+
+  <!-- Phones: the word being spelled sits above the board, where your thumb isn't -->
+  <div class="word-strip" aria-hidden="true">
+    <span id="stripWord" class="strip-word">&nbsp;</span>
+    <span id="stripMsg" class="strip-msg"></span>
   </div>
 
   <div class="board-area">
