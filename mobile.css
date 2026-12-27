@@ -226,3 +226,78 @@ body.time-urgent .board {
 @media (prefers-reduced-motion: reduce) {
   body.time-urgent #timer, body.time-urgent .board { animation: none; }
 }
+
+/* ------------------------------------------------------------
+   ACCESSIBILITY: typed entry, reduce-effects switch, focus styles
+   ------------------------------------------------------------ */
+
+.type-entry {
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: var(--radius);
+  padding: 0.2rem 1rem;
+}
+.type-entry summary {
+  cursor: pointer;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+.type-entry summary:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; border-radius: 6px; }
+.type-entry form { display: flex; gap: 0.5rem; padding-bottom: 0.4rem; }
+.type-entry input {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0.4rem 0.8rem;
+  font-family: 'Baloo 2', sans-serif;
+  font-weight: 600;
+  font-size: 1.15rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: #fff;
+  border: 3px solid var(--paper-line);
+  border-radius: 12px;
+}
+.type-entry input::placeholder { text-transform: none; letter-spacing: 0; font-weight: 500; font-size: 0.95rem; }
+.type-entry input:focus { outline: none; border-color: var(--red); box-shadow: 0 0 0 3px var(--gold); }
+.type-entry .btn-primary.small { margin-left: 0; min-height: 44px; border: none; cursor: pointer; font-family: 'Baloo 2', sans-serif; }
+.type-help { margin: 0 0 0.6rem; font-size: 0.85rem; color: var(--ink-soft); }
+
+.board:focus { outline: none; }
+.fx-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  margin-top: 0.4rem;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+.fx-toggle input { width: 22px; height: 22px; accent-color: var(--red); }
+
+/* "Reduce motion and effects": stills the backgrounds and the hero's hopping */
+body.reduce-fx .scene *,
+body.reduce-fx .scene,
+body.reduce-fx .companion,
+body.reduce-fx .companion *,
+body.reduce-fx .avatar-option,
+body.reduce-fx .avatar-option * ,
+body.reduce-fx #timer,
+body.reduce-fx .board {
+  animation: none !important;
+}
+body.reduce-fx .scene,
+body.reduce-fx .companion { transition-duration: 0.01s !important; }
+
+@media (max-width: 600px) and (orientation: portrait) {
+  .type-entry { padding: 0.1rem 0.8rem; }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  .type-entry summary { min-height: 40px; }
+}

@@ -84,6 +84,14 @@ const hero = window.Hero || { init(cb) { cb && cb(); }, open() {}, say() {}, beg
 const startTitleEl = document.getElementById('startTitle');
 const stripWordEl = document.getElementById('stripWord');
 const stripMsgEl = document.getElementById('stripMsg');
+const srStatusEl = document.getElementById('srStatus');
+const startBtnEl = document.getElementById('startBtn');
+
+// Screen-reader announcements (a polite live region, so they don't interrupt)
+function announce(text) {
+  srStatusEl.textContent = '';
+  setTimeout(() => { srStatusEl.textContent = text; }, 30);
+}
 
 // ---------- State ----------
 
@@ -169,6 +177,8 @@ function renderBoard(faces) {
       tile.className = 'tile';
       tile.textContent = letter;
       tile.dataset.index = idx;
+      tile.setAttribute('role', 'img');
+      tile.setAttribute('aria-label', `${letter === 'Qu' ? 'Q U' : letter}, row ${r + 1}, column ${c + 1}`);
       boardEl.appendChild(tile);
       cells.push({ letter, row: r, col: c, el: tile });
     }
@@ -237,9 +247,11 @@ function submitSelection() {
 
   if (foundWords.has(word)) {
     showMessage('Already found', true);
+    announce(`${word} already found`);
     flashInvalid();
   } else if (!dictionary.has(word)) {
     showMessage('Not a word', true);
+    announce(`${word} is not a word`);
     flashInvalid();
     if (Math.random() < 0.15) hero.say('oops');
   } else {
@@ -259,6 +271,7 @@ function submitSelection() {
     showMessage(isLongest
       ? `Longest word on the board! +${pts} (includes +${LONGEST_WORD_BONUS} bonus)`
       : `+${pts}`, false);
+    announce(`${word}, ${pts} ${pts === 1 ? 'point' : 'points'}${isLongest ? ', the longest word on the board' : ''}. Score ${score}.`);
     // The companion reacts: always for the longest word, usually for big words, sometimes for the rest
     if (isLongest) hero.say('longest', { force: true });
     else if (word.length >= 5) hero.say('big', { force: true });
@@ -538,6 +551,12 @@ function startGame() {
   startOverlay.classList.add('hidden');
   resultsEl.classList.add('hidden');
   gameActive = true;
+  // Tell screen-reader users the new letters, row by row
+  const rows = [];
+  for (let r = 0; r < GRID_SIZE; r++) rows.push(`Row ${r + 1}: ` + cells.slice(r * GRID_SIZE, (r + 1) * GRID_SIZE).map(c => c.letter).join(', '));
+  announce(`New round, ${Math.round(GAME_SECONDS / 60)} minutes, ${MODES[mode].label} mode. ${rows.join('. ')}.`);
+  boardEl.tabIndex = -1;
+  boardEl.focus({ preventScroll: true });
   hero.beginRound();
   sound.startMusic();   // runs inside a click handler, which browsers require for audio
 
@@ -548,6 +567,7 @@ function startGame() {
     if (timeLeft <= 20) timerEl.classList.add('low');
     // Last 10 seconds: a visual warning for anyone playing with the sound off
     if (timeLeft <= TICK_SECONDS && timeLeft > 0) document.body.classList.add('time-urgent');
+    if (timeLeft === 60 || timeLeft === 30 || timeLeft === 10) announce(`${timeLeft} seconds left`);
     if (timeLeft === 20) hero.say('hurry', { force: true });
     if (timeLeft === TICK_SECONDS) sound.duck(true);          // quieten the music so the ticks stand out
     if (timeLeft <= TICK_SECONDS && timeLeft > 0) sound.tick();
@@ -588,6 +608,48 @@ document.getElementById('playAgainBtn').addEventListener('click', () => {
 });
 document.getElementById('newGameBtn').addEventListener('click', startGame);
 
+// ---------- Typed entry (an alternative to dragging) ----------
+// Finds the word's path on the board and submits it exactly as if it had been dragged.
+
+const typeForm = document.getElementById('typeForm');
+const typeInput = document.getElementById('typeInput');
+typeForm.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const word = typeInput.value.toUpperCase().replace(/[^A-Z]/g, '');
+  typeInput.value = '';
+  if (!word) return;
+  if (!gameActive) { showMessage('Start a round first', true); announce('Start a round first'); return; }
+  if (word.length < MIN_WORD_LEN) { showMessage(`Use ${MIN_WORD_LEN}+ letters`, true); announce(`Words need ${MIN_WORD_LEN} or more letters`); return; }
+  const path = boardPaths.get(word);
+  if (!path) {
+    if (foundWords.has(word)) { showMessage('Already found', true); announce(`${word} already found`); return; }
+    showMessage('Not on this board', true);
+    announce(`${word} is not on this board`);
+    return;
+  }
+  selection = path.slice();
+  submitSelection();
+  typeInput.focus();
+});
+
+// ---------- Reduce motion and effects ----------
+
+const reduceFxBox = document.getElementById('reduceFx');
+function applyReduceFx(on) {
+  document.body.classList.toggle('reduce-fx', on);
+  reduceFxBox.checked = on;
+}
+(function initReduceFx() {
+  let stored = null;
+  try { stored = localStorage.getItem('boggleReduceFx'); } catch (e) { /* ignore */ }
+  const system = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  applyReduceFx(stored === null ? system : stored === 'on');
+})();
+reduceFxBox.addEventListener('change', () => {
+  applyReduceFx(reduceFxBox.checked);
+  try { localStorage.setItem('boggleReduceFx', reduceFxBox.checked ? 'on' : 'off'); } catch (e) { /* ignore */ }
+});
+
 // Initial state: show a board behind the splash and start overlay
 setMode(mode);
 modeLabelEl.textContent = MODES[mode].label;
@@ -596,6 +658,7 @@ setupBoard();
 // Splash -> start screen. "Change hero" (from the start screen) reopens the splash.
 function showStartScreen() {
   const h = hero.get();
+  setTimeout(() => startBtnEl.focus({ preventScroll: true }), 50);
   startTitleEl.textContent = h ? `Ready, ${h.name}?` : 'Wordfinder';
   startOverlay.classList.remove('hidden');
   window.scrollTo({ top: 0 });

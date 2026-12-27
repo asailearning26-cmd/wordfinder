@@ -42,7 +42,9 @@
 </div>
 <div id="companionLive" class="sr-only" aria-live="polite"></div>
 
-<div class="boggle-wrap">
+<main class="boggle-wrap" id="main">
+  <h1 class="sr-only">Wordfinder</h1>
+  <div id="srStatus" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
 
   <div class="hud">
     <div class="hud-main">
@@ -83,13 +85,22 @@
   </div>
 
   <div class="board-area">
-    <div id="board" class="board"></div>
+    <div id="board" class="board" role="group" aria-label="Letter board, 4 by 4. Drag across touching letters, or type words in the box below."></div>
 
     <div class="side-panel">
       <div class="current-word-box">
         <span id="currentWord">&nbsp;</span>
       </div>
       <div id="message" class="message"></div>
+      <details class="type-entry" id="typeEntry">
+        <summary>Type words instead of dragging</summary>
+        <form id="typeForm" autocomplete="off">
+          <label for="typeInput" class="sr-only">Type a word you can see on the board</label>
+          <input id="typeInput" type="text" inputmode="text" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="Type a word, press Enter">
+          <button type="submit" class="btn-primary small">Add</button>
+        </form>
+        <p class="type-help">The letters must touch, and each tile can be used once per word.</p>
+      </details>
       <div class="found-words">
         <h3>Found Words (<span id="foundHeaderCount">0</span>)</h3>
         <ul id="wordList"></ul>
@@ -136,7 +147,7 @@
     </div>
   </section>
 
-  <div id="startOverlay" class="overlay">
+  <div id="startOverlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="startTitle">
     <div class="overlay-box">
       <h2 id="startTitle">Wordfinder</h2>
       <p>Drag across adjacent letters to spell words of 3 letters or more. A word scores its length minus 2, and finding the longest word on the board earns a bonus point.</p>
@@ -151,11 +162,12 @@
         </button>
       </div>
       <button id="startBtn" class="btn-primary">Start game</button>
+      <label class="fx-toggle"><input type="checkbox" id="reduceFx"> <span>Reduce motion and effects</span></label>
       <button id="changeHeroBtn" class="link-btn" type="button">Change hero</button>
     </div>
   </div>
 
-</div>
+</main>
 
 <script src="wordlist.js"></script>
 <script src="solver.js"></script>
