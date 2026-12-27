@@ -735,12 +735,16 @@ button.word-chip.viewing {
   .results-body { grid-template-columns: minmax(0, 1fr); }
   .path-viewer,
   #resultsGroups { grid-column: 1; }
+  /* One above the other. Both used to sit in row 1 and overlap, hiding the longest words. */
+  .path-viewer { grid-row: 1; }
+  #resultsGroups { grid-row: 2; }
   .path-viewer {
     top: 0;
     z-index: 5;
     margin-bottom: 1rem;
+    padding: 0.6rem;
     display: grid;
-    grid-template-columns: 130px 1fr;
+    grid-template-columns: 104px 1fr;
     grid-template-areas: "grid word" "grid hint";
     align-items: center;
     gap: 0 0.9rem;

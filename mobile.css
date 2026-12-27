@@ -82,6 +82,8 @@ body.time-urgent .board {
   .hud-mode { flex-direction: row; align-items: baseline; gap: 0.4rem; margin-right: auto; }
   .hud-mode .hud-value { font-size: 1.1rem; }
   body:has(#results:not(.hidden)) .hud-tools { display: none; }
+  /* On the results screen the scoreboard scrolls away so the word preview can stick to the top alone */
+  body:has(#results:not(.hidden)) .hud { position: static; }
   body:has(#results:not(.hidden)) .boggle-wrap { padding-bottom: 1.5rem; }
 
   /* Word strip above the board */
